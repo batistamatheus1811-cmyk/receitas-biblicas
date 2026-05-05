@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receitas Bíblicas – Alimentação Simples Inspirada nas Escrituras</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #faf6ee;
+  --parch:     #f2e6cc;
+  --parch-b:   #dcc99a;
+  --brown:     #4a2e0e;
+  --brown-mid: #6b4420;
+  --brown-soft:#8c6030;
+  --red:       #7a1a0c;
+  --gold:      #9a7020;
+  --text:      #2a1a08;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 20px;
+  line-height: 1.85;
+}
+
+/* ── LAYOUT ── */
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ── HEADINGS ── */
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(26px, 5.5vw, 48px);
+  font-weight: 600;
+  color: var(--brown);
+  line-height: 1.25;
+}
+h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 600;
+  color: var(--brown);
+  line-height: 1.3;
+}
+h3 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(17px, 2.5vw, 22px);
+  font-weight: 400;
+  color: var(--brown-mid);
+}
+
+p { margin-bottom: 18px; }
+p:last-child { margin-bottom: 0; }
+
+/* ── DIVIDER ── */
+.div-cross {
+  text-align: center;
+  padding: 16px 0;
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: 10px;
+  opacity: 0.6;
+}
+
+/* ── VERSÍCULO ── */
+.versiculo {
+  border-left: 4px solid var(--red);
+  padding: 14px 22px;
+  margin: 28px 0;
+  background: rgba(122,26,12,0.05);
+  border-radius: 0 4px 4px 0;
+}
+.versiculo p {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--brown-mid);
+  margin-bottom: 6px;
+}
+.versiculo cite {
+  font-size: 14px;
+  font-style: normal;
+  color: var(--red);
+  letter-spacing: 0.5px;
+}
+
+/* ── BUTTON ── */
+.btn {
+  display: inline-block;
+  background: var(--red);
+  color: #fff8f0;
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  padding: 20px 52px;
+  border-radius: 4px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(122,26,12,0.3);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+  line-height: 1.3;
+}
+.btn:hover {
+  background: #6b1208;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(122,26,12,0.4);
+}
+.btn-full { display: block; width: 100%; }
+.btn-gold {
+  background: var(--gold);
+  box-shadow: 0 4px 16px rgba(154,112,32,0.3);
+}
+.btn-gold:hover { background: #7a5818; box-shadow: 0 6px 22px rgba(154,112,32,0.4); }
+
+/* ════════════════════════════
+   HERO
+════════════════════════════ */
+#hero {
+  background: linear-gradient(180deg, var(--parch) 0%, var(--bg) 100%);
+  border-bottom: 2px solid var(--parch-b);
+  padding: 60px 28px 72px;
+  text-align: center;
+}
+
+.hero-icon {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 24px;
+}
+
+#hero h1 {
+  margin-bottom: 20px;
+}
+
+#hero .sub {
+  font-size: clamp(17px, 2.5vw, 21px);
+  color: var(--brown-soft);
+  font-style: italic;
+  max-width: 560px;
+  margin: 0 auto 16px;
+}
+
+#hero .verse-sm {
+  font-size: 15px;
+  color: var(--brown-soft);
+  font-style: italic;
+  opacity: 0.75;
+  margin-bottom: 40px;
+}
+
+/* ════════════════════════════
+   SEÇÕES GERAIS
+════════════════════════════ */
+.secao {
+  padding: 64px 28px;
+}
+.secao-escura {
+  background: var(--parch);
+  border-top: 1px solid var(--parch-b);
+  border-bottom: 1px solid var(--parch-b);
+}
+.secao-titulo {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.secao-titulo .label {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ════════════════════════════
+   FRASE DESTAQUE
+════════════════════════════ */
+.frase-grande {
+  text-align: center;
+  padding: 56px 28px;
+  background: var(--brown);
+}
+.frase-grande p {
+  font-family: 'Crimson Text', serif;
+  font-size: clamp(22px, 4.5vw, 36px);
+  font-style: italic;
+  color: var(--parch);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* ════════════════════════════
+   LISTA DE ITENS
+════════════════════════════ */
+.lista-simples {
+  list-style: none;
+  margin: 8px 0 28px;
+}
+.lista-simples li {
+  padding: 16px 0 16px 40px;
+  border-bottom: 1px solid var(--parch-b);
+  position: relative;
+  font-size: 19px;
+  color: var(--brown-mid);
+}
+.lista-simples li:last-child { border-bottom: none; }
+.lista-simples li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  color: var(--red);
+  font-size: 14px;
+}
+.lista-simples li strong {
+  display: block;
+  font-size: 18px;
+  font-family: 'Cinzel', serif;
+  font-weight: 400;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+/* ════════════════════════════
+   BENEFÍCIOS
+════════════════════════════ */
+.ben-item {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 32px;
+  align-items: flex-start;
+}
+.ben-num {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  color: var(--red);
+  opacity: 0.35;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 36px;
+  text-align: right;
+  padding-top: 4px;
+}
+.ben-txt strong {
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--brown);
+  display: block;
+  margin-bottom: 6px;
+}
+.ben-txt p {
+  font-size: 18px;
+  color: var(--brown-soft);
+  margin-bottom: 0;
+}
+
+/* ════════════════════════════
+   DEPOIMENTOS
+════════════════════════════ */
+.depo {
+  background: #fff9f0;
+  border: 1px solid var(--parch-b);
+  border-left: 4px solid var(--gold);
+  padding: 28px 28px 24px;
+  margin-bottom: 20px;
+  border-radius: 0 4px 4px 0;
+}
+.depo p {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--brown-mid);
+  margin-bottom: 14px;
+}
+.depo .autor {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  color: var(--gold);
+  font-style: normal;
+}
+.depo .autor span {
+  font-family: 'Crimson Text', serif;
+  font-size: 13px;
+  color: var(--brown-soft);
+  font-style: italic;
+  display: block;
+  margin-top: 2px;
+}
+.estrelas { color: var(--gold); font-size: 14px; letter-spacing: 3px; margin-bottom: 10px; }
+
+/* ════════════════════════════
+   OFERTA
+════════════════════════════ */
+#oferta {
+  background: var(--brown);
+  padding: 72px 28px;
+  text-align: center;
+}
+.oferta-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(220,201,154,0.25);
+  border-radius: 6px;
+  padding: 48px 36px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.oferta-box h2 { color: var(--parch); margin-bottom: 10px; }
+.oferta-box .sub { color: rgba(242,230,204,0.7); font-style: italic; font-size: 17px; margin-bottom: 36px; }
+
+.preco {
+  margin: 28px 0 32px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(220,201,154,0.2);
+  border-bottom: 1px solid rgba(220,201,154,0.2);
+}
+.preco .label { font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; color:rgba(242,230,204,0.5); text-transform:uppercase; margin-bottom:8px; }
+.preco .valor { font-family:'Cinzel',serif; font-size:76px; font-weight:600; color:var(--parch); line-height:1; }
+.preco .valor sup { font-size:26px; vertical-align:top; line-height:1.6; color:rgba(242,230,204,0.6); }
+.preco .obs { font-size:13px; color:rgba(242,230,204,0.4); font-style:italic; margin-top:8px; }
+
+.inclui {
+  list-style: none;
+  text-align: left;
+  margin: 0 0 32px;
+}
+.inclui li {
+  color: rgba(242,230,204,0.8);
+  font-size: 17px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(220,201,154,0.12);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.inclui li:last-child { border-bottom: none; }
+.inclui li::before { content: '✓'; color: var(--gold); font-size: 16px; flex-shrink: 0; font-weight: bold; }
+
+/* ════════════════════════════
+   GARANTIA
+════════════════════════════ */
+#garantia {
+  padding: 64px 28px;
+  text-align: center;
+}
+.garantia-box {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--parch);
+  border: 1px solid var(--parch-b);
+  border-radius: 6px;
+  padding: 40px 36px;
+}
+.garantia-box .icone { font-size: 44px; display:block; margin-bottom:16px; }
+.garantia-box h3 { margin-bottom: 14px; }
+.garantia-box p { font-size: 18px; color: var(--brown-soft); }
+
+/* ════════════════════════════
+   FAQ
+════════════════════════════ */
+#faq {
+  background: var(--parch);
+  border-top: 1px solid var(--parch-b);
+  padding: 64px 28px;
+}
+.faq-item {
+  border-bottom: 1px solid var(--parch-b);
+}
+.faq-q {
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  color: var(--brown);
+  padding: 22px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  user-select: none;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--red); }
+.faq-icone { color: var(--red); font-size: 26px; transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.open .faq-icone { transform: rotate(45deg); }
+.faq-r {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+.faq-item.open .faq-r { max-height: 300px; padding-bottom: 22px; }
+.faq-r p { font-size: 18px; color: var(--brown-soft); }
+
+/* ════════════════════════════
+   CTA FINAL
+════════════════════════════ */
+#cta-final {
+  padding: 80px 28px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--parch) 100%);
+}
+#cta-final h2 { margin-bottom: 16px; }
+#cta-final p { font-size: 19px; color: var(--brown-soft); font-style: italic; max-width: 480px; margin: 0 auto 36px; }
+
+/* ════════════════════════════
+   FOOTER
+════════════════════════════ */
+footer {
+  background: var(--brown);
+  padding: 36px 28px;
+  text-align: center;
+}
+footer p { color: rgba(242,230,204,0.35); font-size: 13px; line-height: 2; }
+footer a { color: rgba(242,230,204,0.45); text-decoration: none; }
+footer a:hover { color: var(--parch); }
+
+/* ════════════════════════════
+   STICKY BAR
+════════════════════════════ */
+.sticky {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--brown);
+  border-top: 2px solid var(--gold);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 999;
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+}
+.sticky.show { transform: translateY(0); }
+.sticky .txt p { color: rgba(242,230,204,0.7); font-size: 14px; font-style: italic; }
+.sticky .txt strong { font-family: 'Cinzel', serif; font-size: 17px; color: var(--parch); display: block; }
+.sticky .btn { font-size: 13px; padding: 14px 28px; }
+
+@media (max-width: 480px) {
+  .sticky { flex-direction: column; text-align: center; padding: 14px 16px; gap: 10px; }
+  .sticky .btn { width: 100%; }
+  #hero { padding: 48px 20px 56px; }
+  .oferta-box { padding: 32px 20px; }
+  .preco .valor { font-size: 58px; }
+}
+
+/* ════════════════════════════
+   ANIMAÇÃO SUAVE
+════════════════════════════ */
+.fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════
+     HERO
+══════════════ -->
+<section id="hero">
+  <div class="wrap">
+
+    <span class="hero-icon">🕊️</span>
+
+    <h1>Você já se perguntou como era a alimentação na época da Bíblia?</h1>
+
+    <p class="sub">Receitas simples, naturais e acessíveis — inspiradas nas Escrituras e adaptadas para o seu dia a dia.</p>
+
+    <p class="verse-sm">— "Dai-nos hoje o nosso pão de cada dia." &nbsp; Mateus 6:11</p>
+
+    <a href="#oferta" class="btn">Ver as Receitas →</a>
+
+  </div>
+</section>
+
+<!-- ══════════════
+     ABERTURA
+══════════════ -->
+<section class="secao">
+  <div class="wrap fade">
+
+    <p>Hoje em dia a gente se acostumou com alimentos rápidos e industrializados. Faz parte da rotina. Não tem nada de errado nisso.</p>
+
+    <p>Mas nem sempre foi assim.</p>
+
+    <div class="versiculo">
+      <p>"E a terra dará o seu fruto, e comereis e vos fartareis."</p>
+      <cite>— Levítico 26:5</cite>
+    </div>
+
+    <p>Na época da Bíblia, a alimentação era outra coisa. Pão feito à mão, lentilhas cozidas devagar, mel, ervas frescas, azeite de oliva. Ingredientes simples, sem segredo.</p>
+
+    <p>Sem excesso, sem industrializados. Só o essencial — e o essencial, quando bem preparado, é mais que suficiente.</p>
+
+  </div>
+</section>
+
+<!-- ══════════════
+     FRASE GRANDE
+══════════════ -->
+<div class="frase-grande">
+  <p>"Talvez a gente tenha complicado demais algo que sempre foi simples."</p>
+</div>
+
+<!-- ══════════════
+     PRODUTO
+══════════════ -->
+<section class="secao secao-escura">
+  <div class="wrap fade">
+
+    <div class="secao-titulo">
+      <span class="label">O Guia</span>
+      <h2>Receitas Bíblicas</h2>
+      <p style="font-style:italic; color:var(--brown-soft); font-size:18px;">Alimentação Simples Inspirada nas Escrituras</p>
+    </div>
+
+    <p>Um guia prático com receitas inspiradas nos alimentos e costumes da época bíblica — adaptadas para o fogão de hoje, com ingredientes simples que você já conhece.</p>
+
+    <p>Não é livro de história. Não é pregação. É um guia direto ao ponto que você pode usar agora.</p>
+
+    <div class="div-cross">✦ ✦ ✦</div>
+
+    <ul class="lista-simples">
+      <li>
+        <strong>Receitas inspiradas nas Escrituras</strong>
+        Pão, sopas, guisados, pratos com mel, ervas e muito mais.
+      </li>
+      <li>
+        <strong>Ingredientes simples e baratos</strong>
+        Tudo disponível em qualquer mercadinho de bairro.
+      </li>
+      <li>
+        <strong>Preparo fácil</strong>
+        Passos claros, sem complicação. Qualquer pessoa consegue fazer.
+      </li>
+      <li>
+        <strong>Direto ao ponto</strong>
+        Sem enrolação. Vai direto para as receitas.
+      </li>
+    </ul>
+
+    <div style="text-align:center; margin-top:36px;">
+      <a href="#oferta" class="btn">Quero Meu Acesso por R$10 →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════
+     BENEFÍCIOS
+══════════════ -->
+<section class="secao">
+  <div class="wrap fade">
+
+    <div class="secao-titulo">
+      <span class="label">Por que vale a pena</span>
+      <h2>O que você vai ganhar</h2>
+    </div>
+
+    <div class="ben-item">
+      <div class="ben-num">1</div>
+      <div class="ben-txt">
+        <strong>Uma nova forma de ver a comida</strong>
+        <p>Cozinhar algo que existia há milênios muda como você enxerga o que coloca no prato.</p>
+      </div>
+    </div>
+
+    <div class="ben-item">
+      <div class="ben-num">2</div>
+      <div class="ben-txt">
+        <strong>Mais simplicidade no dia a dia</strong>
+        <p>Receitas com poucos ingredientes e pouco tempo de preparo.</p>
+      </div>
+    </div>
+
+    <div class="ben-item">
+      <div class="ben-num">3</div>
+      <div class="ben-txt">
+        <strong>Menos industrializados no prato</strong>
+        <p>Não é dieta. É só redescobrir que dá pra cozinhar bem com o básico.</p>
+      </div>
+    </div>
+
+    <div class="ben-item">
+      <div class="ben-num">4</div>
+      <div class="ben-txt">
+        <strong>Uma conexão diferente com o que você come</strong>
+        <p>Cada receita tem uma história. Isso transforma a experiência de sentar à mesa.</p>
+      </div>
+    </div>
+
+    <div class="versiculo" style="margin-top:8px;">
+      <p>"Melhor é um punhado de descanso do que ambas as mãos cheias de trabalho e aflição."</p>
+      <cite>— Eclesiastes 4:6</cite>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════
+     DEPOIMENTOS
+══════════════ -->
+<section class="secao secao-escura">
+  <div class="wrap fade">
+
+    <div class="secao-titulo">
+      <span class="label">Testemunhos</span>
+      <h2>Quem já tem o guia</h2>
+    </div>
+
+    <div class="depo">
+      <div class="estrelas">★★★★★</div>
+      <p>"Não imaginava que dava pra fazer algo tão simples e tão gostoso assim. Fiz a sopa de lentilha no primeiro dia e já queria fazer mais. Minha mãe disse que 'tem gosto de coisa de verdade'."</p>
+      <div class="autor">Rosangela M.<span>Belo Horizonte, MG</span></div>
+    </div>
+
+    <div class="depo">
+      <div class="estrelas">★★★★★</div>
+      <p>"Comprei sem saber muito o que esperar, mas me surpreendi. As receitas são práticas de verdade. Fiz o pão num dia de chuva e ficou ótimo."</p>
+      <div class="autor">Cláudio R.<span>Fortaleza, CE</span></div>
+    </div>
+
+    <div class="depo">
+      <div class="estrelas">★★★★★</div>
+      <p>"Gostei muito da proposta diferente. Os ingredientes são coisas que eu já tinha em casa mesmo. Não tem nada de difícil."</p>
+      <div class="autor">Fernanda S.<span>Porto Alegre, RS</span></div>
+    </div>
+
+    <div class="depo">
+      <div class="estrelas">★★★★★</div>
+      <p>"Por R$10 achei que seria coisa básica, mas me surpreendi. Algumas receitas já viraram rotina aqui em casa."</p>
+      <div class="autor">Jonas P.<span>Recife, PE</span></div>
+    </div>
+
+    <div class="depo">
+      <div class="estrelas">★★★★☆</div>
+      <p>"Uso as receitas no café da manhã. O pão achatado com mel é minha favorita. Simples assim — e muito bom."</p>
+      <div class="autor">Andréa L.<span>Campinas, SP</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════
+     OFERTA
+══════════════ -->
+<section id="oferta">
+  <div class="wrap fade">
+    <div class="oferta-box">
+
+      <h2>Acesso Imediato</h2>
+      <p class="sub">Pagamento único. Sem mensalidade. Sem surpresa.</p>
+
+      <div class="preco">
+        <div class="label">Apenas</div>
+        <div class="valor"><sup>R$</sup>10</div>
+        <div class="obs">pagamento único · acesso liberado na hora</div>
+      </div>
+
+      <ul class="inclui">
+        <li>Guia completo de Receitas Bíblicas</li>
+        <li>Ingredientes simples, sem complicação</li>
+        <li>Preparo fácil, qualquer pessoa consegue</li>
+        <li>Acesso imediato após a compra</li>
+        <li>Garantia de reembolso de 7 dias</li>
+      </ul>
+
+      <a href="#" class="btn btn-gold btn-full">✦ &nbsp; QUERO ACESSO AGORA</a>
+
+      <p style="color:rgba(242,230,204,0.3); font-size:13px; margin-top:18px; font-style:italic; text-align:center;">
+        Compra segura · Reembolso garantido em até 7 dias
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════
+     GARANTIA
+══════════════ -->
+<section id="garantia">
+  <div class="wrap fade">
+    <div class="garantia-box">
+      <span class="icone">🛡️</span>
+      <h3>Garantia de 7 Dias</h3>
+      <p>Se você comprar e não gostar por qualquer motivo, é só pedir o reembolso em até <strong>7 dias</strong>. Devolvo tudo, sem perguntar nada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════
+     FAQ
+══════════════ -->
+<section id="faq">
+  <div class="wrap fade">
+
+    <div class="secao-titulo">
+      <span class="label">Dúvidas</span>
+      <h2>Perguntas Frequentes</h2>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        Preciso saber cozinhar?
+        <span class="faq-icone">+</span>
+      </div>
+      <div class="faq-r">
+        <p>Não. As receitas foram pensadas para quem cozinha pouco ou está começando. Os passos são simples e claros. Se você consegue ferver água, você consegue fazer a maioria das receitas.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        Os ingredientes são fáceis de encontrar?
+        <span class="faq-icone">+</span>
+      </div>
+      <div class="faq-r">
+        <p>Sim. Azeite, lentilha, mel, ervas, grãos — tudo em qualquer mercadinho de bairro. Nada importado, nada caro, nada difícil de achar.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        Como recebo o guia depois da compra?
+        <span class="faq-icone">+</span>
+      </div>
+      <div class="faq-r">
+        <p>Assim que o pagamento for confirmado, você recebe um e-mail com o link para acessar o guia. É automático e imediato. Pode acessar pelo celular, tablet ou computador.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════
+     CTA FINAL
+══════════════ -->
+<section id="cta-final">
+  <div class="wrap fade" style="text-align:center;">
+
+    <h2>Por <span style="color:var(--red);">R$10</span> o acesso é seu agora</h2>
+    <p>Receitas simples, naturais e cheias de história. Tudo que você precisa para começar.</p>
+
+    <a href="#oferta" class="btn">✦ &nbsp; QUERO ACESSO AGORA</a>
+
+    <div class="versiculo" style="margin-top:48px; text-align:left;">
+      <p>"O pão que eu lhes darei é a minha carne, dada pela vida do mundo."</p>
+      <cite>— João 6:51</cite>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 Receitas Bíblicas · Todos os direitos reservados</p>
+  <p><a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a> · <a href="#">Contato</a></p>
+  <p style="margin-top:6px;">Este produto é um guia de receitas. Não substitui orientação médica ou nutricional.</p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky" id="stickyBar">
+  <div class="txt">
+    <p>Receitas Bíblicas</p>
+    <strong>Apenas R$10,00</strong>
+  </div>
+  <a href="#oferta" class="btn">Garantir Acesso →</a>
+</div>
+
+<script>
+// Fade ao rolar
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const aberto = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!aberto) item.classList.add('open');
+  });
+});
+
+// Sticky bar
+const hero   = document.getElementById('hero');
+const oferta = document.getElementById('oferta');
+const bar    = document.getElementById('stickyBar');
+window.addEventListener('scroll', () => {
+  const heroFora    = hero.getBoundingClientRect().bottom < 0;
+  const ofertaLonge = oferta.getBoundingClientRect().top > window.innerHeight;
+  bar.classList.toggle('show', heroFora && ofertaLonge);
+});
+</script>
+</body>
+</html>
